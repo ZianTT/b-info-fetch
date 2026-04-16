@@ -4,8 +4,14 @@ with open("data.csv", "r") as f:
     reader = csv.reader(f)
     for row in reader:
         try:
-            if row[2] == 'False' and int(row[3]) == 0 and row[1] != '账号已注销' and row[1] != '':
-                filtered_rows.append(row)
+            if row[2] == 'False' and int(row[3]) == 0 and len(row[1]) == 9:
+                isalllower = True
+                for c in row[1]:
+                    if not c.islower():
+                        isalllower = False
+                        break
+                if isalllower:
+                    filtered_rows.append(row)
         except IndexError:
             print(row)
 
